@@ -3,7 +3,7 @@
 **Question:** Can Italy sustain its public debt, and how does its economy compare with the euro area?
 
 A static dashboard (`index.html`) that charts 7 indicators for Italy against the euro area (EA21),
-refreshed every day by GitHub Actions straight from primary sources (Eurostat and the European Central Bank).
+refreshed every 6 months (1 Jan and 1 Jul) by GitHub Actions straight from primary sources (Eurostat and the European Central Bank).
 
 | # | Indicator | Source | Frequency | Units / transformation |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ Sample period: 2015 to latest.
   including `last_refresh_utc` and each series' latest observation. Appends one line per run to `logs/refresh_log.csv`.
 - `scripts/verify_data.py`: re-queries the latest Italy observation of each series through a different API route,
   compares it with the dashboard value, and writes `VERIFICATION.md`.
-- `.github/workflows/refresh.yml`: runs both scripts daily at 06:00 UTC (and on demand from the Actions tab), then commits the results.
+- `.github/workflows/refresh.yml`: runs both scripts at 06:00 UTC on 1 January and 1 July (and on demand from the Actions tab), then commits the results.
 - GitHub Pages serves `index.html`, which reads `data/data.json` and draws the charts with Chart.js.
 
 ## Run locally

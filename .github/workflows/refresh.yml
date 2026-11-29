@@ -2,7 +2,7 @@ name: Refresh data
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # every day at 06:00 UTC
+    - cron: "0 6 1 1,7 *"   # every 6 months: 1 Jan and 1 Jul at 06:00 UTC
   workflow_dispatch:       # allows a manual "Run workflow" button
 
 permissions:
